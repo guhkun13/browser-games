@@ -83,6 +83,11 @@ button:focus-visible,input:focus-visible,.pickb:focus-within{outline:3px solid #
 .emerg{background:#8f1d22;color:#fff;border-radius:18px;padding:12px 16px;font-weight:700}
 .emerg b{display:block;font:800 20px/1.2 "Baloo 2",sans-serif}
 .opt small{font-size:13px;color:var(--bad)}
+.opt.rem{grid-column:1/-1;flex-direction:row;justify-content:flex-start;text-align:start;gap:14px;padding:10px 16px;border-color:var(--good);background:light-dark(#e2f8f5,#16484a)}
+.opt.rem svg{width:44px;flex:none}
+.opt.rem .rt{display:flex;flex-direction:column;gap:2px;font-size:17px}
+.opt.rem em{font-style:normal;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--good)}
+.alert p{margin:6px 0 0}
 .ok{background:light-dark(#e2f8f5,#16484a);border:3px solid var(--good);border-radius:18px;padding:12px 16px;font-weight:700}
 .recap{display:grid;gap:6px}
 .recap div{display:grid;grid-template-columns:3.4em 14px minmax(0,1fr);gap:10px;align-items:center;font-weight:700}
@@ -209,6 +214,8 @@ const IC={
   biar:'<circle cx="24" cy="24" r="18" fill="none" stroke="#9aa6b2" stroke-width="4"/><path d="M12 36L36 12" stroke="#9aa6b2" stroke-width="4" stroke-linecap="round"/>',
   permen:'<path d="M4 16l10 8-10 8zM44 16l-10 8 10 8z" fill="#ff8fb1"/><circle cx="24" cy="24" r="11" fill="#ff5a5f"/><path d="M17 18q7 6 0 12M24 13q8 11 0 22" stroke="#fff" stroke-width="3" fill="none"/>',
   buku:'<path d="M4 10q10-4 20 2v30q-10-6-20-2z" fill="#2fa4e7" stroke="#1b6fa3" stroke-width="2"/><path d="M44 10q-10-4-20 2v30q10-6 20-2z" fill="#7fd0ff" stroke="#1b6fa3" stroke-width="2"/><path d="M9 18q6-2 11 1M9 25q6-2 11 1M28 19q6-3 11-1M28 26q6-3 11-1" stroke="#fff" stroke-width="2" fill="none"/>',
+  mata:'<path d="M3 24q21-22 42 0q-21 22-42 0z" fill="#fff" stroke="#1d2433" stroke-width="3"/><circle cx="24" cy="24" r="8" fill="#2fa4e7"/><circle cx="24" cy="24" r="3.5" fill="#1d2433"/>',
+  obat:'<rect x="4" y="4" width="40" height="40" rx="10" fill="#fff" stroke="#e0464b" stroke-width="3"/><path d="M24 12v24M12 24h24" stroke="#e0464b" stroke-width="7" stroke-linecap="round"/>',
   sepeda:'<circle cx="11" cy="32" r="8" fill="none" stroke="#1d2433" stroke-width="3"/><circle cx="37" cy="32" r="8" fill="none" stroke="#1d2433" stroke-width="3"/><path d="M11 32l9-14h12l5 14M20 18l6 14h-15M30 12h5" stroke="#ff5a5f" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>'
 };
 
@@ -326,7 +333,7 @@ function caps(){
   if((f.layar||0)+(f.layarM||0)>=3){cap('sehat',70);cap('senang',60)}
   if(b.energi<15)cap('senang',50);
 }
-function fresh(){return{i:0,phase:'ask',bars:{kenyang:50,energi:85,senang:70,bersih:50,sehat:90},f:{},late:0,bed:0,hist:[],r:SC[0].r,pick:null}}
+function fresh(){return{i:0,phase:'ask',bars:{kenyang:50,energi:85,senang:70,bersih:50,sehat:90},f:{},late:0,bed:0,hist:[],r:SC[0].r,pick:null,rk:[]}}
 
 function sky(m){
   if(m<6*60)return['#ff9e7a','#ffd9b0','#ffcf5a','#9ed36a'];
@@ -338,12 +345,13 @@ function now(){return S.phase==='end'?S.bed:SC[S.i].t}
 
 function choose(j){
   if(S.phase!=='ask')return;
-  const sc=SC[S.i],o=sc.o[j];
-  if(blocked(o))return;
+  const sc=SC[S.i],o=opts()[j];
+  if(!o||blocked(o))return;
   S.pick=j;
   if(!window.skPlayed){window.skPlayed=1;window.gcount&&gcount('sehari-si-kecil/mulai-main',true)}
   for(const k in o.f||{})S.f[k]=(S.f[k]||0)+o.f[k];
   if(o.clr)S.f[o.clr]=0;
+  if(o.fx)o.fx(S);
   apply(o.d);
   S.late+=o.late||0;if(o.bed)S.bed=o.bed;
   if(o.m)S.ms=o.m<0?(S.ms||0)+1:0;
@@ -357,12 +365,31 @@ function next(){
   clearTimeout(adv);
   if(S.phase==='end'){S=fresh();render();say(talk());return}
   if(S.i<SC.length-1){S.i++;apply(DECAY);S.phase='ask';S.pick=null;S.r=SC[S.i].r;
-    drain();const d=danger();if(d){S.bed=SC[S.i].t;S.phase='end';S.end=fatalEnd(d.k);crash()}}
+    drain();const d=danger();if(d){S.bed=SC[S.i].t;S.phase='end';S.end=fatalEnd(d.k);crash()}else setRem()}
   else{drain();const d=danger();if(d)crash();S.phase='end';if(d){S.bed=SC[S.i].t+60;S.end=fatalEnd(d.k)}else{S.bed+=S.late;S.end=ending()}}
   if(S.phase==='end')window.gcount&&gcount('sehari-si-kecil/selesai/'+(S.end.fatal?'darurat-'+S.end.fatal:S.end.k),true);
   render();say(talk());
 }
 
+/* Pertolongan. Saat kondisi bahaya aktif, muncul pilihan tambahan untuk memperbaikinya (paling banyak 2, yang paling mendesak dulu).
+   Harganya: waktu itu dipakai menolong, jadi kegiatan biasa dilewati. dup: waktu itu sudah punya pilihan setara, jadi tidak ditambah. */
+const kurangiLayar=st=>{let k=2;for(const x of['layar','layarM']){const t=Math.min(k,st.f[x]||0);st.f[x]=(st.f[x]||0)-t;k-=t}};
+const REM={
+  luka:{l:'Obati luka sekarang',i:'plester',g:1,r:'senang',clr:'luka',d:{sehat:10,senang:5},dup:sc=>sc.o.some(o=>o.i==='plester'),
+    s:n=>`${n} mencuci lukanya dengan air bersih, lalu Ibu memasang plester. Perihnya hilang.`},
+  lapar:{l:'Makan dulu',i:'makan',m:1,g:1,r:'senang',d:{kenyang:35,energi:10},dup:sc=>sc.o.some(o=>o.m),
+    s:n=>`${n} makan nasi dan lauk. Perutnya terisi lagi, badannya kuat lagi.`},
+  capek:{l:'Istirahat sebentar',i:'tidur',g:1,r:'senang',d:{energi:30},dup:sc=>sc.t===13*60,
+    s:n=>`${n} berbaring sebentar sambil minum air putih. Badannya mulai segar.`},
+  layar:{l:'Matikan layar, istirahatkan mata',i:'mata',g:1,r:'senang',fx:kurangiLayar,d:{sehat:5,senang:-5},
+    s:n=>`Ibu mematikan layarnya. ${n} memejamkan mata dan minum air. Matanya terasa nyaman lagi.`},
+  kotor:{l:'Mandi dan ganti baju',i:'mandi',g:1,r:'senang',clr:'nomandi',d:{bersih:40,senang:5},dup:sc=>sc.o.some(o=>o.clr==='nomandi'),
+    s:n=>`${n} mandi pakai sabun dan ganti baju bersih. Badannya wangi dan tidak gatal lagi.`},
+  sehat:{l:'Istirahat, minum air hangat',i:'obat',g:1,r:'senang',d:{sehat:20,energi:10},
+    s:n=>`Ibu menemani ${n} istirahat dan memberi air hangat. Badannya terasa lebih baik.`}
+};
+function setRem(){const sc=SC[S.i];S.rk=DANGER.filter(x=>REM[x.k]&&x.warn(S)&&!(REM[x.k].dup&&REM[x.k].dup(sc))).slice(0,2).map(x=>x.k)}
+const opts=()=>SC[S.i].o.concat((S.rk||[]).map(k=>REM[k]));
 const blocked=o=>!!(o.f&&o.f.aktif)&&(S.bars.energi<LEMAS||S.bars.kenyang<LEMAS);
 const scr=s=>(s.f.layar||0)+(s.f.layarM||0);
 /* Kondisi bahaya. warn: peringatan muncul dulu. fatal: hanya bisa terjadi jika peringatannya sudah pernah muncul. Urutan = prioritas. */
@@ -441,7 +468,7 @@ function msg(){
   const n=nm();
   if(S.phase==='end')return `${S.end.title}. ${S.end.txt}`;
   const sc=SC[S.i];
-  if(S.phase==='res')return sc.o[S.pick].s(n);
+  if(S.phase==='res')return opts()[S.pick].s(n);
   return sc.q(n);
 }
 let vlist=[],rate=1;
@@ -459,7 +486,7 @@ function lisan(t){
     .replace(/\bHP\b/g,'hape').replace(/\bTV\b/g,'tivi').replace(/\bIGD\b/g,'i ge de')
     .replace(/\s*\/\s*/g,' atau ').replace(/\s*\(([^)]*)\)/g,', $1,').replace(/,\s*([.!?])/g,'$1');
 }
-function talk(){const a=S.phase==='ask'?alerts():[];return(a.length?'Awas! '+a.join(' ')+' ':'')+msg()}
+function talk(){const a=S.phase==='ask'?alerts():[];return(a.length?'Awas! '+a.join(' ')+' '+((S.rk||[]).length?'Ada pilihan pertolongan. ':''):'')+msg()}
 function say(t,done){
   let fired=false,fb=null;const fin=()=>{if(fired)return;fired=true;clearTimeout(fb);done&&done()};
   if(done)fb=setTimeout(fin,window.SK_WAIT!=null?0:(voice?Math.max(3500,t.length*110):1500+t.length*45));
@@ -506,9 +533,9 @@ function render(){
     const sc=SC[S.i];
     $('q').textContent=S.phase==='res'?'Akibatnya':'Apa yang dipilih?';
     const al=S.phase==='ask'?alerts():[];
-    $('alert').innerHTML=al.length?`<b>Awas, bahaya!</b><ul>${al.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-    $('opts').innerHTML=sc.o.map((o,j)=>{const bl=S.phase==='ask'&&blocked(o);
-      return `<button class="opt${S.pick===j?' pick':''}" data-j="${j}"${S.phase!=='ask'||bl?' disabled':''}><svg viewBox="0 0 48 48" aria-hidden="true">${IC[o.i]}</svg>${o.l}${bl?'<small>Terlalu lemas</small>':''}</button>`}).join('');
+    $('alert').innerHTML=al.length?`<b>Awas, bahaya!</b><ul>${al.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${(S.rk||[]).length?'<p>Ada pilihan pertolongan di bawah.</p>':''}`:'';
+    $('opts').innerHTML=opts().map((o,j)=>{const bl=S.phase==='ask'&&blocked(o),rem=j>=sc.o.length;
+      return `<button class="opt${rem?' rem':''}${S.pick===j?' pick':''}" data-j="${j}"${S.phase!=='ask'||bl?' disabled':''}><svg viewBox="0 0 48 48" aria-hidden="true">${IC[o.i]}</svg>${rem?`<span class="rt"><em>Pertolongan</em>${o.l}</span>`:o.l}${bl?'<small>Terlalu lemas</small>':''}</button>`}).join('');
     $('next').hidden=true;
   }else{
     const e=S.end,late=!e.fatal&&S.bed>=BATAS;
