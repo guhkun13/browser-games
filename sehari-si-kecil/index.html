@@ -101,10 +101,6 @@ button:focus-visible,input:focus-visible,.pickb:focus-within{outline:3px solid #
 .pickb{flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:#2fa4e7;color:#fff;font-weight:800;border-radius:12px;min-height:44px;cursor:pointer;font-size:15px}
 .pickb input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .del{background:transparent;border:2px solid var(--line);color:var(--ink);border-radius:12px;min-height:44px;padding:0 10px;font:800 14px Nunito,sans-serif;cursor:pointer}
-.readers{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.readers span{font-weight:800;margin-inline-end:4px}
-.readers button{font:800 15px/1 Nunito,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.readers button[aria-checked=true]{background:#2fa4e7;border-color:#2fa4e7;color:#fff}
 .voicebox{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:0 0 18px;font-weight:800}
 .voicebox label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .voicebox select{font:700 16px Nunito,sans-serif;padding:10px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;max-width:100%}
@@ -155,7 +151,6 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
       <div class="end" id="end" hidden></div>
       <div class="row">
         <button class="next" id="next" hidden>Main lagi</button>
-        <div class="readers" role="radiogroup" aria-label="Suara pembaca" id="readers"></div>
         <label class="tog"><input type="checkbox" id="voice" checked> Suara</label>
       </div>
     </section>
@@ -168,7 +163,6 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
     <p class="intro">Unggah satu foto anak untuk tiap reaksi. Contoh: wajah menguap untuk "Mengantuk", wajah tidur untuk "Tidur nyenyak". Jika tidak ada foto, game memakai gambar karakter.</p>
     <label class="name">Nama karakter <input id="nama" type="text" maxlength="20" placeholder="Adik" autocomplete="off"></label>
     <div class="voicebox">
-      <label>Suara perangkat <select id="vsel"></select></label>
       <label>Kecepatan <input type="range" id="rate" min="0.7" max="1.2" step="0.05" value="1"></label>
       <button class="ghost" id="vtest">Coba suara</button>
       <p class="vnote" id="vnote" hidden>Perangkat ini tidak punya suara bahasa Indonesia. Di Android, pasang "Speech Services by Google" dan unduh bahasa Indonesia. Di iPhone: Pengaturan, Aksesibilitas, Konten Lisan, Suara.</p>
@@ -449,26 +443,20 @@ function msg(){
   if(S.phase==='res')return sc.o[S.pick].s(n);
   return sc.q(n);
 }
-let vlist=[],vname='',rate=1,reader='kakak';
-/* Pembaca: nada suara dan jenis suara yang diutamakan (p = perempuan, l = laki-laki) */
-const READERS=[{k:'anak',l:'Anak',pitch:1.45,g:'p'},{k:'kakak',l:'Kakak',pitch:1.2,g:'p'},{k:'ibu',l:'Ibu',pitch:1.02,g:'p'},{k:'ayah',l:'Ayah',pitch:.8,g:'l'}];
-const MALE=/ardi|andika|male|pria|laki/i, FEMALE=/gadis|damayanti|female|wanita|perempuan/i;
-function renderReaders(){
-  $('readers').innerHTML='<span>Pembaca:</span>'+READERS.map(r=>`<button type="button" role="radio" aria-checked="${r.k===reader}" data-r="${r.k}">${r.l}</button>`).join('');
-}
-function pickVoice(){
-  const sel=$('vsel').value;
-  if(sel)return vlist.find(x=>x.name===sel)||vlist[0];
-  const rd=READERS.find(r=>r.k===reader)||READERS[1],re=rd.g==='l'?MALE:FEMALE;
-  return vlist.find(v=>re.test(v.name))||vlist[0];
-}
-function vscore(v){return(/natural|neural|online|premium|enhanced/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(v.localService?0:1)}
+let vlist=[],rate=1;
+/* Satu suara: otomatis pilih suara bahasa Indonesia terbaik di perangkat (neural/online lebih natural) */
+function vscore(v){const n=v.name;return(/natural|neural/i.test(n)?8:0)+(/premium|enhanced/i.test(n)?6:0)+(/online/i.test(n)?4:0)+(/google/i.test(n)?3:0)+(/gadis|damayanti|female|wanita/i.test(n)?1:0)-(/espeak/i.test(n)?10:0)+(v.localService?0:1)}
 function loadVoices(){
   try{vlist=speechSynthesis.getVoices().filter(v=>/^(id|in)([-_]|$)/i.test(v.lang)).sort((a,b)=>vscore(b)-vscore(a))}catch(_){vlist=[]}
-  const s=$('vsel');
-  s.innerHTML=vlist.length?'<option value="">Otomatis (sesuai pembaca)</option>'+vlist.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}</option>`).join(''):'<option value="">Tidak ada suara bahasa Indonesia</option>';
-  if(vname&&vlist.some(v=>v.name===vname))s.value=vname;
   $('vnote').hidden=vlist.length>0;
+}
+/* Teks untuk diucapkan: jam dan singkatan ditulis seperti diucapkan orang */
+const ANGKA=['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas','dua belas'];
+function lisan(t){
+  return t.replace(/\b(\d{1,2})\.30\b/g,(_,h)=>'setengah '+(ANGKA[+h+1]||(+h+1)))
+    .replace(/\b(\d{1,2})\.00\b/g,(_,h)=>ANGKA[+h]||h)
+    .replace(/\bHP\b/g,'hape').replace(/\bTV\b/g,'tivi').replace(/\bIGD\b/g,'i ge de')
+    .replace(/\s*\/\s*/g,' atau ').replace(/\s*\(([^)]*)\)/g,', $1,').replace(/,\s*([.!?])/g,'$1');
 }
 function talk(){const a=S.phase==='ask'?alerts():[];return(a.length?'Awas! '+a.join(' ')+' ':'')+msg()}
 function say(t,done){
@@ -477,13 +465,13 @@ function say(t,done){
   if(!voice)return;
   try{
     speechSynthesis.cancel();
-    const parts=(t.match(/[^.!?]+[.!?]*/g)||[t]).map(s=>s.trim()).filter(Boolean);
-    const v=pickVoice(),base=(READERS.find(r=>r.k===reader)||READERS[1]).pitch;
+    const parts=(lisan(t).match(/[^.!?]+[.!?]*/g)||[t]).map(s=>s.trim()).filter(Boolean);
+    const v=vlist[0];
     // satu kalimat per ucapan: jeda alami di antara kalimat
     parts.forEach((s,i)=>{
       const u=new SpeechSynthesisUtterance(s);
       if(v)u.voice=v;u.lang=v?v.lang:'id-ID';
-      u.rate=rate*(/[!?]$/.test(s)?1.05:1);u.pitch=Math.min(2,base+(/[!]$/.test(s)?.12:0));
+      u.rate=rate*.95;u.pitch=1; // nada asli suara: diubah-ubah membuatnya terdengar seperti robot
       if(i===parts.length-1){u.onend=fin;u.onerror=fin}
       speechSynthesis.speak(u);
     });
@@ -555,12 +543,9 @@ function resize(file){
 
 $('opts').addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(b)choose(+b.dataset.j)});
 $('next').addEventListener('click',next);
-$('vsel').addEventListener('change',e=>{vname=e.target.value;save('vname',vname)});
 $('rate').addEventListener('input',e=>{rate=+e.target.value;save('rate',rate)});
 const sample=()=>{const v=voice;voice=true;say(`Halo, aku ${nm()}! Ayo kita main bersama.`);voice=v};
 $('vtest').addEventListener('click',sample);
-$('readers').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;reader=b.dataset.r;renderReaders();save('reader',reader);sample()});
-renderReaders();
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(_){}
 $('voice').addEventListener('change',e=>{voice=e.target.checked;if(!voice)try{speechSynthesis.cancel()}catch(_){};save('voice',voice)});
 $('nama').addEventListener('input',e=>{name=e.target.value;if(S.phase==='end')S.end=S.end.fatal?fatalEnd(S.end.fatal):ending();render();save('name',name)});
@@ -579,9 +564,7 @@ function start(d){
   all().then(o=>{
     for(const k in o)if(k.startsWith('photo:'))photos[k.slice(6)]=o[k];
     if(typeof o.name==='string'){name=o.name;$('nama').value=name;if(S.phase==='end')S.end=S.end.fatal?fatalEnd(S.end.fatal):ending()}
-    if(typeof o.vname==='string'){vname=o.vname;loadVoices()}
     if(typeof o.rate==='number'){rate=o.rate;$('rate').value=rate}
-    if(READERS.some(r=>r.k===o.reader)){reader=o.reader;renderReaders()}
     if(typeof o.voice==='boolean'){voice=o.voice;$('voice').checked=voice}
     render();renderSlots();
   }).catch(noStore);
