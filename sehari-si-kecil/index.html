@@ -61,7 +61,8 @@ ul{margin:.3em 0 0;padding-left:1.2em}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .opt{font:800 16px/1.2 Nunito,sans-serif;color:var(--ink);background:light-dark(#fffaf0,#0f2a2e);border:3px solid var(--line);border-radius:22px;padding:12px 6px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;min-height:44px;transition:transform .15s}
 .opt svg{width:clamp(48px,9vw,70px);height:auto}
-.opt:hover:not(:disabled){transform:translateY(-3px);border-color:#2fa4e7}
+/* hover hanya untuk mouse: di layar sentuh, hover 'menempel' di tombol posisi ketukan terakhir dan tampak seperti pilihan lama */
+@media(hover:hover) and (pointer:fine){.opt:hover:not(:disabled){transform:translateY(-3px);border-color:#2fa4e7}}
 .opt:disabled{cursor:default;opacity:.4}
 .opt.pick{opacity:1;border-color:#2fa4e7;background:light-dark(#e6f6ff,#16484a)}
 button:focus-visible,input:focus-visible,.pickb:focus-within{outline:3px solid #2fa4e7;outline-offset:3px}
@@ -542,7 +543,7 @@ function resize(file){
 }
 
 $('opts').addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(b)choose(+b.dataset.j)});
-$('next').addEventListener('click',next);
+$('next').addEventListener('click',()=>{next();window.scrollTo({top:0,behavior:'smooth'})});
 $('rate').addEventListener('input',e=>{rate=+e.target.value;save('rate',rate)});
 const sample=()=>{const v=voice;voice=true;say(`Halo, aku ${nm()}! Ayo kita main bersama.`);voice=v};
 $('vtest').addEventListener('click',sample);
