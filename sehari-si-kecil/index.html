@@ -23,6 +23,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0f2a2e);--ink:light-dark(#1d2433,#f2f5f2);--card:light-dark(#fff,#17393e);--sun:#ffd23f;--coral:#ff5a5f;--line:light-dark(#e9e2d0,#2a5258);--soft:light-dark(#5b6272,#b9c9c7);--good:#1fa597;--bad:#e0464b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
@@ -117,6 +118,38 @@ button:focus-visible,input:focus-visible,.pickb:focus-within{outline:3px solid #
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:600px){.pic{width:min(100%,250px)}}
 @media(max-width:420px){.opt{font-size:14px}.bar{grid-template-columns:5.4em minmax(0,1fr) 2.4em;font-size:15px}}
+/* HP: ringkas, supaya tiga pilihan langsung terlihat tanpa menggulir */
+@media(max-width:600px){
+.band{padding-block:12px}
+.top{padding-bottom:12px}
+.hd{flex-wrap:nowrap;gap:8px}
+.hd p{display:none}
+h1{font-size:25px}
+.clock{font-size:22px;padding:7px 12px 3px;border-radius:12px;flex:none}
+.day{gap:3px;margin-top:10px;padding-bottom:0;overflow:hidden}
+.day span{flex:1 1 0;min-width:0;font-size:0;padding:0;height:6px;border-radius:3px}
+.day span.now{outline:0;background:#fff;box-shadow:0 0 0 2px #1d2433}
+.game{gap:10px}
+.stage{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-areas:"pic bubble" "tag bubble";gap:6px 12px;align-items:center;justify-items:center;padding:12px;border-radius:20px}
+.stage::after,.orb{display:none}
+.pic{grid-area:pic;width:104px;border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.14)}
+.tag{grid-area:tag;font-size:12px;padding:3px 10px}
+.bubble{grid-area:bubble;justify-self:stretch;max-width:none;font-size:16px;line-height:1.35;padding:10px 12px;text-align:start;border-radius:16px}
+.panel{padding:12px;gap:10px;border-radius:20px}
+.bars{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.bar{grid-template-columns:minmax(0,1fr);gap:3px;font-size:11px;line-height:1.1;text-align:center}
+.bar span:last-child{text-align:center;font-size:12px}
+.trk{height:10px}
+h2{font-size:20px}
+.alert{margin-top:8px;padding:8px 12px;font-size:14px;line-height:1.35}
+.alert b{font-size:16px}
+.opts{gap:8px;margin-top:10px!important}
+.opt{padding:8px 4px 10px;border-radius:16px;gap:4px;font-size:14px}
+.opt svg{width:40px}
+.opt.rem{padding:8px 12px}
+.opt.rem svg{width:36px}
+.emerg,.warn,.ok{font-size:15px}
+}
 </style>
 <script>(()=>{const H='https://guhkun.goatcounter.com/count';
 try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
