@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sehari si kecil</title>
+<meta name="description" content="Satu hari si kecil, dari bangun jam 5 pagi sampai tidur malam. Pilih sarapan, mandi, main, atau tidur siang, lalu lihat akibatnya pada kenyang, energi, senang, bersih, dan sehat. Teks dibacakan, dan wajah tokoh bisa diganti foto anak sendiri.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sehari si kecil">
+<meta property="og:description" content="Satu hari si kecil, dari bangun jam 5 pagi sampai tidur malam. Pilih sarapan, mandi, main, atau tidur siang, lalu lihat akibatnya pada kenyang, energi, senang, bersih, dan sehat. Teks dibacakan, dan wajah tokoh bisa diganti foto anak sendiri.">
+<meta property="og:url" content="https://guhkun13.github.io/browser-games/sehari-si-kecil/">
+<meta property="og:image" content="https://guhkun13.github.io/browser-games/sehari-si-kecil/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sehari si kecil">
+<meta name="twitter:description" content="Satu hari si kecil, dari bangun jam 5 pagi sampai tidur malam. Pilih sarapan, mandi, main, atau tidur siang, lalu lihat akibatnya pada kenyang, energi, senang, bersih, dan sehat. Teks dibacakan, dan wajah tokoh bisa diganti foto anak sendiri.">
+<meta name="twitter:image" content="https://guhkun13.github.io/browser-games/sehari-si-kecil/og.png">
+<meta name="claude:search" content="Game sebab-akibat untuk anak: satu hari dari bangun jam 5 pagi sampai tidur malam. Di tiap waktu anak memilih satu dari tiga kegiatan, seperti sarapan, mandi, main, atau tidur siang. Pilihan mengubah bar kenyang, energi, senang, bersih, dan sehat, lalu menentukan akhir malam: tidur nyenyak, sulit tidur, kelaparan, atau terlalu capek. Kondisi bahaya selalu diberi peringatan dulu; jika diabaikan, hari berakhir darurat, seperti pingsan dan dilarikan ke IGD, sakit karena main HP seharian, atau infeksi kulit karena tidak mandi, dengan peringatan jika tidur terlalu malam. Game lanjut otomatis setelah tiap pilihan. Orang tua bisa mengunggah foto anak untuk tiap reaksi. Warna langit berubah dari fajar ke malam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0f2a2e);--ink:light-dark(#1d2433,#f2f5f2);--card:light-dark(#fff,#17393e);--sun:#ffd23f;--coral:#ff5a5f;--line:light-dark(#e9e2d0,#2a5258);--soft:light-dark(#5b6272,#b9c9c7);--good:#1fa597;--bad:#e0464b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+h2{font-size:clamp(22px,3.4vw,30px);font-weight:800}
+h3{font-size:20px;font-weight:800}
+p{margin:.4em 0 0}
+ul{margin:.3em 0 0;padding-left:1.2em}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sun);color:#1d2433;padding-bottom:clamp(16px,2.5vw,26px)}
+.hd{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.hd p{font-size:17px;font-weight:700}
+.clock{background:#1d2433;color:#ffd23f;font:800 clamp(28px,5vw,40px)/1 "Baloo 2",sans-serif;padding:10px 22px 6px;border-radius:18px;font-variant-numeric:tabular-nums}
+.day{display:flex;gap:4px;margin-top:16px;overflow-x:auto;padding-bottom:4px}
+.day span{flex:1 0 46px;text-align:center;font:800 13px/1 Nunito,sans-serif;padding:8px 2px;border-radius:10px;background:rgba(29,36,51,.1);color:#1d2433}
+.day span.done{background:#1d2433;color:#ffd23f}
+.day span.now{background:#fff;outline:3px solid #1d2433}
+.game{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:820px){.game{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch}}
+.stage{border-radius:28px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;overflow:hidden;transition:background .8s}
+.orb{position:absolute;width:70px;height:70px;border-radius:50%;top:22px;right:26px}
+.stage::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-40px;height:110px;border-radius:50%;background:var(--hill,#9ed36a)}
+.pic{width:min(100%,330px);aspect-ratio:1;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 10px 0 rgba(0,0,0,.14);position:relative;z-index:1}
+.pic img,.pic svg{width:100%;height:100%;display:block;object-fit:cover}
+.tag{position:relative;z-index:1;background:#1d2433;color:#fff;font-weight:800;border-radius:999px;padding:4px 14px;font-size:15px}
+.bubble{position:relative;z-index:1;background:#fff;color:#1d2433;border-radius:20px;padding:14px 18px;font-size:clamp(18px,2.4vw,22px);font-weight:800;text-align:center;max-width:520px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.panel{background:var(--card);border-radius:28px;padding:clamp(16px,2.5vw,28px);display:flex;flex-direction:column;gap:18px;border:2px solid var(--line)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:6.2em minmax(0,1fr) 2.6em;align-items:center;gap:10px;font-weight:800}
+.bar span:last-child{text-align:end;font-variant-numeric:tabular-nums;color:var(--soft)}
+.trk{height:18px;border-radius:999px;background:light-dark(#efe9da,#0f2a2e);overflow:hidden}
+.fill{height:100%;border-radius:999px;transition:width .6s ease}
+.fill.low{animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.45}}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.opt{font:800 16px/1.2 Nunito,sans-serif;color:var(--ink);background:light-dark(#fffaf0,#0f2a2e);border:3px solid var(--line);border-radius:22px;padding:12px 6px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;min-height:44px;transition:transform .15s}
+.opt svg{width:clamp(48px,9vw,70px);height:auto}
+.opt:hover:not(:disabled){transform:translateY(-3px);border-color:#2fa4e7}
+.opt:disabled{cursor:default;opacity:.4}
+.opt.pick{opacity:1;border-color:#2fa4e7;background:light-dark(#e6f6ff,#16484a)}
+button:focus-visible,input:focus-visible,.pickb:focus-within{outline:3px solid #2fa4e7;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.next{font:800 20px/1 "Baloo 2",sans-serif;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:14px 30px 11px;cursor:pointer;min-height:48px}
+.ghost{font:800 16px/1 Nunito,sans-serif;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:12px 18px;cursor:pointer;min-height:44px}
+.tog{display:flex;align-items:center;gap:8px;font-weight:800;margin-inline-start:auto;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:#2fa4e7}
+.end{display:grid;gap:14px}
+.end h2{font-size:clamp(26px,4vw,36px)}
+.why li{font-weight:700;margin-top:4px}
+.warn{background:#fff1c2;color:#5a3d00;border:3px solid #f5b800;border-radius:18px;padding:12px 16px;font-weight:700}
+.warn b{display:block;font:800 19px/1.2 "Baloo 2",sans-serif;color:#1d2433}
+.alert{background:#ffe3e3;color:#7a1d20;border:3px solid var(--bad);border-radius:18px;padding:10px 14px;font-weight:800;margin-top:12px}
+.alert:empty{display:none}
+.alert b{font:800 19px/1.2 "Baloo 2",sans-serif;display:block}
+.alert ul{margin:4px 0 0}
+.emerg{background:#8f1d22;color:#fff;border-radius:18px;padding:12px 16px;font-weight:700}
+.emerg b{display:block;font:800 20px/1.2 "Baloo 2",sans-serif}
+.opt small{font-size:13px;color:var(--bad)}
+.ok{background:light-dark(#e2f8f5,#16484a);border:3px solid var(--good);border-radius:18px;padding:12px 16px;font-weight:700}
+.recap{display:grid;gap:6px}
+.recap div{display:grid;grid-template-columns:3.4em 14px minmax(0,1fr);gap:10px;align-items:center;font-weight:700}
+.recap time{font-variant-numeric:tabular-nums;color:var(--soft);font-weight:800}
+.dot{width:14px;height:14px;border-radius:50%;background:#c9c3b3}
+.dot.g{background:var(--good)}.dot.b{background:var(--bad)}
+.setup{background:light-dark(#e6f6ff,#0b2125);border-top:4px solid var(--sun)}
+.setup .intro{max-width:70ch;color:var(--soft);font-weight:700}
+.name{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0;font-weight:800}
+.name input{font:700 16px Nunito,sans-serif;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:min(260px,100%)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.slot{background:var(--card);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:8px;border:2px solid var(--line)}
+.slot .pv{aspect-ratio:1;border-radius:14px;overflow:hidden;background:#bfe8ff}
+.slot .pv img,.slot .pv svg{width:100%;height:100%;display:block;object-fit:cover}
+.slot b{font-size:16px}
+.slot .acts{display:flex;gap:6px}
+.pickb{flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:#2fa4e7;color:#fff;font-weight:800;border-radius:12px;min-height:44px;cursor:pointer;font-size:15px}
+.pickb input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.del{background:transparent;border:2px solid var(--line);color:var(--ink);border-radius:12px;min-height:44px;padding:0 10px;font:800 14px Nunito,sans-serif;cursor:pointer}
+.readers{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.readers span{font-weight:800;margin-inline-end:4px}
+.readers button{font:800 15px/1 Nunito,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.readers button[aria-checked=true]{background:#2fa4e7;border-color:#2fa4e7;color:#fff}
+.voicebox{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:0 0 18px;font-weight:800}
+.voicebox label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.voicebox select{font:700 16px Nunito,sans-serif;padding:10px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;max-width:100%}
+.voicebox input[type=range]{accent-color:#2fa4e7;width:150px;min-height:44px}
+.vnote{flex-basis:100%;color:var(--bad);margin:0}
+.note{margin-top:16px;font-weight:700;color:var(--soft);max-width:70ch}
+.note strong{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){.pic{width:min(100%,250px)}}
+@media(max-width:420px){.opt{font-size:14px}.bar{grid-template-columns:5.4em minmax(0,1fr) 2.4em;font-size:15px}}
+</style>
+<script>(()=>{const H='https://guhkun.goatcounter.com/count';
+try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
+let skip=!/\.github\.io$/.test(location.hostname)||navigator.webdriver;try{skip=skip||localStorage.getItem('gc-skip')==='1'}catch(e){}
+window.gcount=(p,ev)=>{if(skip)return;const q=new URLSearchParams({p,t:document.title,e:ev?'true':'false',s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
+if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
+addEventListener('load',()=>gcount(location.pathname))})()</script>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div class="hd">
+      <div>
+        <h1>Sehari si kecil</h1>
+        <p>Dari bangun jam 5 pagi sampai tidur malam. Tiap pilihan punya akibat.</p>
+      </div>
+      <div class="clock" id="clock" aria-live="polite">05.00</div>
+    </div>
+    <div class="day" id="day" aria-label="Jadwal hari ini"></div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap game">
+    <section class="stage" id="stage" aria-label="Karakter">
+      <div class="orb" id="orb"></div>
+      <div class="pic" id="pic"></div>
+      <div class="tag" id="tag"></div>
+      <div class="bubble" id="bubble" aria-live="polite"></div>
+    </section>
+    <section class="panel">
+      <div class="bars" id="bars"></div>
+      <div id="play">
+        <h2 id="q"></h2>
+        <div class="alert" id="alert" role="status"></div>
+        <div class="opts" id="opts" style="margin-top:14px"></div>
+      </div>
+      <div class="end" id="end" hidden></div>
+      <div class="row">
+        <button class="next" id="next" hidden>Main lagi</button>
+        <div class="readers" role="radiogroup" aria-label="Suara pembaca" id="readers"></div>
+        <label class="tog"><input type="checkbox" id="voice" checked> Suara</label>
+      </div>
+    </section>
+  </div>
+</main>
+
+<section class="band setup">
+  <div class="wrap">
+    <h2>Foto reaksi</h2>
+    <p class="intro">Unggah satu foto anak untuk tiap reaksi. Contoh: wajah menguap untuk "Mengantuk", wajah tidur untuk "Tidur nyenyak". Jika tidak ada foto, game memakai gambar karakter.</p>
+    <label class="name">Nama karakter <input id="nama" type="text" maxlength="20" placeholder="Adik" autocomplete="off"></label>
+    <div class="voicebox">
+      <label>Suara perangkat <select id="vsel"></select></label>
+      <label>Kecepatan <input type="range" id="rate" min="0.7" max="1.2" step="0.05" value="1"></label>
+      <button class="ghost" id="vtest">Coba suara</button>
+      <p class="vnote" id="vnote" hidden>Perangkat ini tidak punya suara bahasa Indonesia. Di Android, pasang "Speech Services by Google" dan unduh bahasa Indonesia. Di iPhone: Pengaturan, Aksesibilitas, Konten Lisan, Suara.</p>
+    </div>
+    <div class="slots" id="slots"></div>
+    <p class="note" id="store"><strong>Privasi:</strong> foto hanya disimpan di browser perangkat ini. Foto tidak dikirim ke server. Perangkat lain tidak melihat foto ini.</p>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const SK='#f5c193',INK='#2b1d16';
+const BATAS=21*60; // tidur jam ini atau lebih malam → peringatan
+
+const R=[
+  {k:'senang',l:'Senang'},{k:'rewel',l:'Rewel / sedih'},{k:'ngantuk',l:'Mengantuk'},
+  {k:'lapar',l:'Lapar'},{k:'kotor',l:'Kotor'},{k:'bosan',l:'Bosan'},
+  {k:'luka',l:'Terluka'},{k:'sakit',l:'Tidak enak badan'},
+  {k:'nyenyak',l:'Tidur nyenyak'},{k:'melek',l:'Sulit tidur'},{k:'igd',l:'Di rumah sakit'}
+];
+const RL=Object.fromEntries(R.map(r=>[r.k,r.l]));
+
+const BARS=[
+  {k:'kenyang',l:'Kenyang',c:'#ff9f1c'},{k:'energi',l:'Energi',c:'#2fa4e7'},
+  {k:'senang',l:'Senang',c:'#f5b800'},{k:'bersih',l:'Bersih',c:'#2ec4b6'},
+  {k:'sehat',l:'Sehat',c:'#ff5a5f'}
+];
+
+const IC={
+  bangun:'<circle cx="24" cy="30" r="11" fill="#ffd23f" stroke="#c99a00" stroke-width="2"/><path d="M24 8v6M9 16l4 4M39 16l-4 4M4 30h6M38 30h6" stroke="#f5a300" stroke-width="3" stroke-linecap="round"/><path d="M2 42h44" stroke="#2fa4e7" stroke-width="4" stroke-linecap="round"/>',
+  tidur:'<path d="M28 5a19 19 0 1 0 15 30a16 16 0 0 1-15-30z" fill="#ffd23f" stroke="#c99a00" stroke-width="2"/><circle cx="37" cy="12" r="2.5" fill="#2fa4e7"/><circle cx="42" cy="22" r="1.8" fill="#2fa4e7"/>',
+  hp:'<rect x="13" y="3" width="22" height="42" rx="5" fill="#1d2433"/><rect x="16" y="8" width="16" height="29" rx="2" fill="#7fd0ff"/><circle cx="24" cy="41" r="2" fill="#9aa6b2"/><path d="M20 18l9 5-9 5z" fill="#fff"/>',
+  tv:'<rect x="4" y="9" width="40" height="27" rx="5" fill="#1d2433"/><rect x="8" y="13" width="32" height="19" rx="2" fill="#7fd0ff"/><path d="M17 44l7-8 7 8M18 4l6 5 6-5" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  makan:'<path d="M18 14q-3-4 0-8M27 14q-3-4 0-8" stroke="#9aa6b2" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M5 22h38a19 17 0 0 1-38 0z" fill="#ff9f1c"/><ellipse cx="24" cy="22" rx="19" ry="4.5" fill="#fff4d6"/><circle cx="20" cy="21" r="3.5" fill="#ffd23f"/><path d="M26 20h8" stroke="#4caf50" stroke-width="3" stroke-linecap="round"/>',
+  susu:'<path d="M11 6h26l-3.5 37h-19z" fill="#eef9ff" stroke="#6aa9cc" stroke-width="2"/><path d="M13.6 17h20.8l-2.6 25h-15.6z" fill="#fffdf5"/><path d="M14 17q5 3 10 0t10 0" stroke="#d8e6ee" stroke-width="2" fill="none"/>',
+  kosong:'<ellipse cx="24" cy="28" rx="20" ry="9" fill="#fff" stroke="#9aa6b2" stroke-width="2.5"/><ellipse cx="24" cy="27" rx="12" ry="4.5" fill="none" stroke="#d6dce2" stroke-width="2"/><path d="M14 8l20 14M34 8l-20 14" stroke="#e0464b" stroke-width="4" stroke-linecap="round"/>',
+  mandi:'<rect x="4" y="25" width="30" height="17" rx="7" fill="#ff8fb1" stroke="#d35d84" stroke-width="2"/><circle cx="35" cy="13" r="8" fill="#e3f5ff" stroke="#7cc4ea" stroke-width="2"/><circle cx="19" cy="14" r="5" fill="#e3f5ff" stroke="#7cc4ea" stroke-width="2"/><circle cx="41" cy="30" r="4" fill="#e3f5ff" stroke="#7cc4ea" stroke-width="2"/>',
+  baju:'<path d="M16 6l-12 8 5 9 5-3v22h20V20l5 3 5-9-12-8q-4 5-8 5t-8-5z" fill="#ff5a5f" stroke="#b8363a" stroke-width="2" stroke-linejoin="round"/>',
+  main:'<circle cx="24" cy="24" r="19" fill="#ff5a5f"/><path d="M24 5a19 19 0 0 1 0 38q10-19 0-38z" fill="#ffd23f"/><path d="M24 5q-10 19 0 38q-10-19 0-38z" fill="#2fa4e7"/><circle cx="24" cy="24" r="19" fill="none" stroke="#1d2433" stroke-width="2"/><circle cx="17" cy="15" r="3" fill="#fff" opacity=".7"/>',
+  pensil:'<rect x="5" y="30" width="38" height="13" rx="3" fill="#fff" stroke="#9aa6b2" stroke-width="2"/><path d="M10 38q8-6 14 0t14-2" stroke="#ff5a5f" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(40 30 14)"><rect x="24" y="0" width="10" height="24" fill="#ffd23f" stroke="#c99a00" stroke-width="1.5"/><path d="M24 24h10l-5 8z" fill="#f2d3a6"/></g>',
+  plester:'<g transform="rotate(-35 24 24)"><rect x="3" y="16" width="42" height="16" rx="8" fill="#f2d3a6" stroke="#b9874f" stroke-width="2"/><rect x="17" y="16" width="14" height="16" fill="#e3b77f"/><circle cx="9" cy="24" r="1.5" fill="#b9874f"/><circle cx="39" cy="24" r="1.5" fill="#b9874f"/></g>',
+  biar:'<circle cx="24" cy="24" r="18" fill="none" stroke="#9aa6b2" stroke-width="4"/><path d="M12 36L36 12" stroke="#9aa6b2" stroke-width="4" stroke-linecap="round"/>',
+  permen:'<path d="M4 16l10 8-10 8zM44 16l-10 8 10 8z" fill="#ff8fb1"/><circle cx="24" cy="24" r="11" fill="#ff5a5f"/><path d="M17 18q7 6 0 12M24 13q8 11 0 22" stroke="#fff" stroke-width="3" fill="none"/>',
+  buku:'<path d="M4 10q10-4 20 2v30q-10-6-20-2z" fill="#2fa4e7" stroke="#1b6fa3" stroke-width="2"/><path d="M44 10q-10-4-20 2v30q10-6 20-2z" fill="#7fd0ff" stroke="#1b6fa3" stroke-width="2"/><path d="M9 18q6-2 11 1M9 25q6-2 11 1M28 19q6-3 11-1M28 26q6-3 11-1" stroke="#fff" stroke-width="2" fill="none"/>',
+  sepeda:'<circle cx="11" cy="32" r="8" fill="none" stroke="#1d2433" stroke-width="3"/><circle cx="37" cy="32" r="8" fill="none" stroke="#1d2433" stroke-width="3"/><path d="M11 32l9-14h12l5 14M20 18l6 14h-15M30 12h5" stroke="#ff5a5f" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>'
+};
+
+/* g: 1 baik, 0 biasa, -1 kurang baik. f: catatan untuk akhir malam. late: menit tambahan jam tidur */
+const SC=[
+  {t:5*60,r:'ngantuk',q:n=>`Jam 5 pagi. ${n} bangun tidur. Apa yang ${n} lakukan?`,o:[
+    {l:'Bangun, cuci muka',i:'bangun',g:1,r:'senang',d:{senang:5,bersih:10},s:n=>`${n} cuci muka. Badannya segar.`},
+    {l:'Tidur lagi',i:'tidur',g:0,r:'ngantuk',d:{energi:5},s:n=>`${n} tidur lagi sebentar, lalu bangun terburu-buru.`},
+    {l:'Main HP di kasur',i:'hp',g:-1,r:'ngantuk',d:{senang:5,energi:-10},f:{layar:1},s:n=>`Mata ${n} pedas karena melihat layar pagi-pagi.`}]},
+  {t:6*60+30,r:'lapar',q:n=>`Jam 6.30. Perut ${n} lapar. Sarapan apa?`,o:[
+    {l:'Nasi dan telur',i:'makan',m:1,g:1,r:'senang',d:{kenyang:40,energi:15,sehat:5},s:n=>`${n} kenyang. Energinya cukup sampai siang.`},
+    {l:'Susu saja',i:'susu',m:1,g:0,r:'senang',d:{kenyang:20,energi:5},s:n=>`${n} minum susu. Perutnya agak terisi.`},
+    {l:'Tidak sarapan',i:'kosong',m:-1,g:-1,r:'lapar',d:{kenyang:-10,energi:-10,senang:-5},s:n=>`Perut ${n} kosong. ${n} lemas dan rewel.`}]},
+  {t:7*60,r:'kotor',q:n=>`Jam 7. Badan ${n} bau keringat. Siap-siap dulu.`,o:[
+    {l:'Mandi, gosok gigi',i:'mandi',clr:'nomandi',g:1,r:'senang',d:{bersih:40,senang:5},s:n=>`${n} bersih dan wangi.`},
+    {l:'Ganti baju saja',i:'baju',g:0,r:'senang',d:{bersih:10},f:{nomandi:1},s:n=>`Bajunya baru, tetapi badan ${n} masih bau.`},
+    {l:'Langsung main HP',i:'hp',g:-1,r:'kotor',d:{bersih:-10,senang:5},f:{layar:1,nomandi:1},s:n=>`${n} belum mandi. Badannya mulai gatal.`}]},
+  {t:9*60,r:'bosan',q:n=>`Jam 9. ${n} bosan. Mau main apa?`,o:[
+    {l:'Lari-lari di luar',i:'main',g:1,r:'senang',d:{energi:-25,senang:15,bersih:-20,sehat:5},f:{aktif:1},s:n=>`${n} berkeringat dan tertawa. Badannya sehat.`},
+    {l:'Menggambar',i:'pensil',g:1,r:'senang',d:{energi:-10,senang:10},s:n=>`${n} menggambar rumah dan matahari. Bagus!`},
+    {l:'Nonton TV',i:'tv',g:-1,r:'bosan',d:{energi:-5,senang:5},f:{layar:1},s:n=>`${n} duduk diam lama sekali. Badannya tidak bergerak.`}]},
+  {t:10*60+30,r:'luka',q:n=>`Jam 10.30. Aduh! ${n} jatuh. Lututnya luka.`,o:[
+    {l:'Cuci dan plester',i:'plester',g:1,r:'senang',d:{sehat:10,senang:5},s:n=>`Lukanya bersih dan tertutup. ${n} tidak kesakitan lagi.`},
+    {l:'Biarkan saja',i:'biar',g:-1,r:'luka',d:{sehat:-25,senang:-10},f:{luka:1},s:n=>`Lukanya kotor dan makin perih.`},
+    {l:'Lanjut main',i:'main',g:-1,r:'luka',d:{sehat:-20,energi:-10},f:{luka:1},s:n=>`${n} main lagi, tetapi lukanya kena debu.`}]},
+  {t:12*60,r:'lapar',q:n=>`Jam 12 siang. Waktunya makan siang.`,o:[
+    {l:'Nasi, sayur, lauk',i:'makan',m:1,g:1,r:'senang',d:{kenyang:45,energi:15,sehat:10},s:n=>`${n} makan sayur. Perutnya kenyang lama.`},
+    {l:'Jajan permen',i:'permen',m:1,g:-1,r:'senang',d:{kenyang:10,senang:10,sehat:-10},f:{gula:1},s:n=>`Permennya manis, tetapi perut ${n} cepat lapar lagi.`},
+    {l:'Tidak makan',i:'kosong',m:-1,g:-1,r:'lapar',d:{kenyang:-15,energi:-10,senang:-10},s:n=>`${n} lapar dan cepat marah.`}]},
+  {t:13*60,r:'ngantuk',q:n=>`Jam 1 siang. ${n} mulai menguap.`,o:[
+    {l:'Tidur siang 1 jam',i:'tidur',g:1,r:'nyenyak',d:{energi:25,senang:5},s:n=>`${n} bangun segar. Energinya pas.`},
+    {l:'Tidur siang 3 jam',i:'tidur',g:-1,r:'nyenyak',d:{energi:50},f:{siang:1},late:60,s:n=>`${n} tidur lama sekali. Nanti malam ${n} belum mengantuk.`},
+    {l:'Tidak tidur siang',i:'main',g:0,r:'rewel',d:{energi:-20,senang:-10},s:n=>`${n} capek dan rewel di sore hari.`}]},
+  {t:16*60,r:'bosan',q:n=>`Jam 4 sore. Matahari tidak terlalu panas.`,o:[
+    {l:'Naik sepeda',i:'sepeda',g:1,r:'senang',d:{energi:-25,senang:15,bersih:-20,sehat:5},f:{aktif:1},s:n=>`${n} mengayuh sepeda keliling. Badannya capek, tapi senang.`},
+    {l:'Main game HP',i:'hp',g:-1,r:'senang',d:{senang:10,energi:-5},f:{layar:1},s:n=>`${n} main game lama. Matanya lelah.`},
+    {l:'Makan camilan manis',i:'permen',g:-1,r:'senang',d:{kenyang:10,sehat:-5},f:{gula:1},s:n=>`Banyak gula membuat ${n} tidak bisa diam.`}]},
+  {t:17*60+30,r:'kotor',q:n=>`Jam 5.30 sore. Badan ${n} kotor dan berkeringat.`,o:[
+    {l:'Mandi sore',i:'mandi',clr:'nomandi',g:1,r:'senang',d:{bersih:45,senang:5},s:n=>`${n} bersih lagi. Badannya sejuk.`},
+    {l:'Cuci kaki saja',i:'susu',g:-1,r:'kotor',d:{bersih:15},f:{nomandi:1},s:n=>`Kakinya bersih, tetapi badan ${n} masih lengket.`},
+    {l:'Tidak mandi',i:'biar',g:-1,r:'kotor',d:{bersih:-10},f:{nomandi:1},s:n=>`Badan ${n} lengket dan gatal.`}]},
+  {t:18*60+30,r:'lapar',q:n=>`Jam 6.30 sore. Waktunya makan malam.`,o:[
+    {l:'Makan malam lengkap',i:'makan',m:1,g:1,r:'senang',d:{kenyang:45,sehat:5},s:n=>`${n} kenyang. Perutnya tenang sampai pagi.`},
+    {l:'Makan sedikit',i:'susu',m:1,g:0,r:'senang',d:{kenyang:20},s:n=>`${n} makan sedikit. Perutnya belum penuh.`},
+    {l:'Tidak makan',i:'kosong',m:-1,g:-1,r:'lapar',d:{kenyang:-15,senang:-10},f:{malam:1},s:n=>`${n} tidak makan malam. Perutnya kosong.`}]},
+  {t:19*60+30,r:'ngantuk',q:n=>`Jam 7.30 malam. Mau apa sebelum tidur?`,o:[
+    {l:'Baca buku cerita',i:'buku',g:1,r:'nyenyak',d:{senang:10},bed:20*60,s:n=>`Ibu membaca cerita. Mata ${n} mulai berat.`},
+    {l:'Nonton TV dulu',i:'tv',g:-1,r:'melek',d:{senang:5},f:{layarM:1},bed:21*60,s:n=>`${n} nonton TV sampai jam 9.`},
+    {l:'Main game HP',i:'hp',g:-1,r:'melek',d:{senang:5},f:{layarM:2},bed:22*60,s:n=>`${n} main HP sampai jam 10 malam.`}]}
+];
+const DECAY={kenyang:-9,energi:-7,bersih:-3};
+const LEMAS=15; // di bawah ini: peringatan & tidak bisa aktivitas berat
+
+function face(r){
+  const ey={
+    open:`<circle cx="78" cy="96" r="7.5" fill="${INK}"/><circle cx="122" cy="96" r="7.5" fill="${INK}"/><circle cx="80.5" cy="93.5" r="2.4" fill="#fff"/><circle cx="124.5" cy="93.5" r="2.4" fill="#fff"/>`,
+    happy:`<path d="M69 99q9-12 18 0M113 99q9-12 18 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`,
+    shut:`<path d="M69 97q9 7 18 0M113 97q9 7 18 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`,
+    half:`<circle cx="78" cy="98" r="7.5" fill="${INK}"/><circle cx="122" cy="98" r="7.5" fill="${INK}"/><path d="M68 98h20v-11h-20zM112 98h20v-11h-20z" fill="${SK}"/><path d="M68 98h20M112 98h20" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`,
+    side:`<ellipse cx="78" cy="96" rx="11" ry="8.5" fill="#fff"/><ellipse cx="122" cy="96" rx="11" ry="8.5" fill="#fff"/><circle cx="84" cy="97" r="5.5" fill="${INK}"/><circle cx="128" cy="97" r="5.5" fill="${INK}"/><path d="M67 90h22M111 90h22" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`,
+    wide:`<ellipse cx="78" cy="96" rx="10" ry="10" fill="#fff"/><ellipse cx="122" cy="96" rx="10" ry="10" fill="#fff"/><circle cx="78" cy="96" r="5" fill="${INK}"/><circle cx="122" cy="96" r="5" fill="${INK}"/><path d="M68 110q10 5 20 0M112 110q10 5 20 0" stroke="#8a6db0" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
+  };
+  const mo={
+    smile:`<path d="M76 120q24 30 48 0q-24 7-48 0z" fill="#7a2622"/><path d="M88 128q12 6 24 0" stroke="#ff8a8a" stroke-width="5" stroke-linecap="round"/>`,
+    frown:`<path d="M82 137q18-16 36 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`,
+    flat:`<path d="M86 132h28" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`,
+    wavy:`<path d="M84 134q4-5 8 0t8 0 8 0 8 0" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`,
+    o:`<ellipse cx="100" cy="132" rx="8" ry="10" fill="#7a2622"/>`,
+    wide:`<ellipse cx="100" cy="131" rx="15" ry="12" fill="#7a2622"/><ellipse cx="100" cy="137" rx="8" ry="4" fill="#ff8a8a"/>`,
+    small:`<path d="M89 129q11 9 22 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`
+  };
+  const tear=`<path d="M73 106q-7 13 0 17q7-4 0-17zM127 106q-7 13 0 17q7-4 0-17z" fill="#4fb6ff"/>`;
+  const blush=c=>`<ellipse cx="64" cy="116" rx="11" ry="6.5" fill="${c}" opacity=".5"/><ellipse cx="136" cy="116" rx="11" ry="6.5" fill="${c}" opacity=".5"/>`;
+  const z=(x,y,s)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="800" fill="#2f6fd6" font-family="Baloo 2,sans-serif">z</text>`;
+  const zz=z(150,58,30)+z(168,36,22)+z(180,20,16);
+  const blanket=`<path d="M10 200q10-46 90-44t90 44z" fill="#ffd23f"/><path d="M10 200q10-46 90-44t90 44" fill="none" stroke="#e0a800" stroke-width="4"/><circle cx="60" cy="182" r="5" fill="#ff8fb1"/><circle cx="104" cy="176" r="5" fill="#ff8fb1"/><circle cx="148" cy="184" r="5" fill="#ff8fb1"/>`;
+  const map={
+    senang:[ey.happy,mo.smile,blush('#ff7b7b')],
+    rewel:[ey.open,mo.frown,tear+blush('#ff7b7b')],
+    ngantuk:[ey.shut,mo.o,zz],
+    lapar:[ey.open,mo.wide,`<path d="M110 141q1 13 5 16q5-2 2-11z" fill="#9fdcff"/>`],
+    kotor:[ey.open,mo.small,`<g fill="#7a5230" opacity=".85"><ellipse cx="68" cy="70" rx="10" ry="6"/><ellipse cx="138" cy="122" rx="12" ry="7"/><circle cx="57" cy="122" r="6"/><ellipse cx="114" cy="62" rx="7" ry="4"/><circle cx="96" cy="148" r="4"/></g>`],
+    bosan:[ey.side,mo.flat,''],
+    luka:[ey.open,mo.frown,tear+`<g transform="rotate(-20 120 60)"><rect x="96" y="52" width="48" height="17" rx="8.5" fill="#f2d3a6" stroke="#b9874f" stroke-width="2"/><rect x="113" y="52" width="14" height="17" fill="#e3b77f"/></g>`],
+    sakit:[ey.half,mo.wavy,blush('#ff3b3b')+`<path d="M158 76q-9 15 0 20q9-5 0-20z" fill="#4fb6ff"/>`],
+    nyenyak:[ey.shut,mo.small,blush('#ff9a9a')+zz+blanket],
+    igd:[ey.shut,mo.flat,`<path d="M10 200q10-44 90-42t90 42z" fill="#fff" stroke="#c9d3dc" stroke-width="4"/><path d="M150 182q16-20 30-60V0" stroke="#9fdcff" stroke-width="4" fill="none"/><rect x="12" y="12" width="44" height="44" rx="10" fill="#fff" stroke="#e0464b" stroke-width="3"/><path d="M34 22v24M22 34h24" stroke="#e0464b" stroke-width="8"/><path d="M82 58h36" stroke="#ff3b3b" stroke-width="4" stroke-linecap="round" opacity=".4"/><path d="M158 76q-9 15 0 20q9-5 0-20z" fill="#4fb6ff"/>`],
+    melek:[ey.wide,mo.flat,blanket]
+  };
+  const [e,m,x]=map[r]||map.senang;
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="Karakter ${RL[r]||''}"><rect width="200" height="200" fill="#e6f6ff"/>
+<path d="M34 200q4-48 66-48t66 48z" fill="#2fa4e7"/><path d="M100 152q40 0 56 30q-20-14-56-14z" fill="#1b7fbf" opacity=".5"/>
+<path d="M86 150h28v12q-14 8-28 0z" fill="#e3a873"/>
+<circle cx="38" cy="102" r="13" fill="${SK}"/><circle cx="162" cy="102" r="13" fill="#e8ae7c"/>
+<circle cx="100" cy="98" r="62" fill="${SK}"/>
+<path d="M100 36a62 62 0 0 1 0 124a46 62 0 0 0 0-124z" fill="#e3a873" opacity=".45"/>
+<path d="M38 94q-6-60 62-62q68 2 62 62q-12-28-42-32q-12 14-38 12q-24 6-44 20z" fill="#3b2a20"/>
+<path d="M60 52q20-14 44-12" stroke="#6b4a36" stroke-width="5" fill="none" stroke-linecap="round"/>
+${e}${m}${x}</svg>`;
+}
+
+let S=null, photos={}, name='', voice=true, canStore=true;
+const nm=()=>name.trim()||'Adik';
+const clamp=v=>Math.max(0,Math.min(100,v));
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+'.'+String(m%60).padStart(2,'0');
+function apply(d){for(const k in d)S.bars[k]=clamp(S.bars[k]+d[k]);caps()}
+/* Bar mengikuti kondisi: lapar, luka, kotor, capek, dan mata lelah membatasi Sehat dan Senang */
+function caps(){
+  if(!S||!S.f)return;
+  const b=S.bars,f=S.f,cap=(k,v)=>{b[k]=Math.min(b[k],v)};
+  if(b.kenyang===0){cap('sehat',30);cap('senang',30);cap('energi',30)}
+  else if(b.kenyang<15){cap('sehat',50);cap('senang',50)}
+  if(f.luka){cap('sehat',b.bersih<30?35:60);cap('senang',60)}
+  if(b.bersih<30){cap('sehat',70);cap('senang',70)}
+  if((f.layar||0)+(f.layarM||0)>=3){cap('sehat',70);cap('senang',60)}
+  if(b.energi<15)cap('senang',50);
+}
+function fresh(){return{i:0,phase:'ask',bars:{kenyang:50,energi:85,senang:70,bersih:50,sehat:90},f:{},late:0,bed:0,hist:[],r:SC[0].r,pick:null}}
+
+function sky(m){
+  if(m<6*60)return['#ff9e7a','#ffd9b0','#ffcf5a','#9ed36a'];
+  if(m<16*60)return['#69c3f5','#d4f0ff','#ffd23f','#9ed36a'];
+  if(m<19*60)return['#ff8f5e','#ffd6a8','#ff7a3d','#8cc35b'];
+  return['#141f45','#33467e','#f4f1d0','#2e5a3c'];
+}
+function now(){return S.phase==='end'?S.bed:SC[S.i].t}
+
+function choose(j){
+  if(S.phase!=='ask')return;
+  const sc=SC[S.i],o=sc.o[j];
+  if(blocked(o))return;
+  S.pick=j;
+  if(!window.skPlayed){window.skPlayed=1;window.gcount&&gcount('sehari-si-kecil/mulai-main',true)}
+  for(const k in o.f||{})S.f[k]=(S.f[k]||0)+o.f[k];
+  if(o.clr)S.f[o.clr]=0;
+  apply(o.d);
+  S.late+=o.late||0;if(o.bed)S.bed=o.bed;
+  if(o.m)S.ms=o.m<0?(S.ms||0)+1:0;
+  S.hist.push({t:sc.t,l:o.l,g:o.g});
+  S.r=o.r;S.phase='res';
+  render();say(talk(),schedule);
+}
+let adv=null;
+function schedule(){clearTimeout(adv);adv=setTimeout(()=>{if(S.phase==='res')next()},window.SK_WAIT??900)}
+function next(){
+  clearTimeout(adv);
+  if(S.phase==='end'){S=fresh();render();say(talk());return}
+  if(S.i<SC.length-1){S.i++;apply(DECAY);S.phase='ask';S.pick=null;S.r=SC[S.i].r;
+    drain();const d=danger();if(d){S.bed=SC[S.i].t;S.phase='end';S.end=fatalEnd(d.k);crash()}}
+  else{drain();const d=danger();if(d)crash();S.phase='end';if(d){S.bed=SC[S.i].t+60;S.end=fatalEnd(d.k)}else{S.bed+=S.late;S.end=ending()}}
+  if(S.phase==='end')window.gcount&&gcount('sehari-si-kecil/selesai/'+(S.end.fatal?'darurat-'+S.end.fatal:S.end.k),true);
+  render();say(talk());
+}
+
+const blocked=o=>!!(o.f&&o.f.aktif)&&(S.bars.energi<LEMAS||S.bars.kenyang<LEMAS);
+const scr=s=>(s.f.layar||0)+(s.f.layarM||0);
+/* Kondisi bahaya. warn: peringatan muncul dulu. fatal: hanya bisa terjadi jika peringatannya sudah pernah muncul. Urutan = prioritas. */
+const DANGER=[
+  {k:'luka',drain:s=>s.bars.bersih<30?15:10,warn:s=>!!s.f.luka,fatal:s=>!!s.f.luka&&s.bars.bersih<30&&SC[s.i].t>=18*60, // setelah kesempatan mandi sore
+   w:n=>`Luka ${n} belum diobati. Jika badan ${n} kotor, kuman bisa masuk ke luka.`,
+   end:n=>({title:'Luka infeksi, dilarikan ke IGD',txt:`Lutut ${n} bengkak dan bernanah. ${n} demam tinggi. Ibu melarikan ${n} ke IGD.`,
+     why:['Luka tidak dicuci dan tidak diplester.',`Badan ${n} kotor, jadi kuman masuk ke luka.`],
+     tip:'Segera cuci luka dengan air bersih, lalu tutup dengan plester. Jaga badan tetap bersih.'})},
+  {k:'lapar',drain:s=>s.bars.kenyang<LEMAS?10:5,warn:s=>s.bars.kenyang<LEMAS||(s.ms||0)>=1,fatal:s=>(s.ms||0)>=2&&s.bars.kenyang<LEMAS,
+   w:n=>(S.ms||0)>=1?`${n} melewatkan makan. Jika ${n} melewatkan makan lagi, ${n} bisa pingsan.`:`Perut ${n} sakit karena lapar sekali.`,
+   end:n=>({title:'Pingsan, dilarikan ke IGD',txt:`${n} pingsan karena tidak makan. Ibu melarikan ${n} ke IGD rumah sakit.`,
+     why:[`${n} melewatkan makan dua kali berturut-turut.`,'Tanpa makanan, gula darah turun sangat rendah. Otak kekurangan tenaga, jadi badan pingsan.',`Di IGD, dokter memberi ${n} infus gula dan cairan.`],
+     tip:'Makan tiga kali sehari: sarapan, makan siang, dan makan malam.'})},
+  {k:'capek',drain:()=>5,warn:s=>s.bars.energi<LEMAS,fatal:s=>s.bars.energi===0&&s.bars.kenyang<30,
+   w:n=>S.bars.kenyang<30?`${n} capek dan lapar. Jika energinya habis dan perutnya kosong, ${n} bisa pingsan.`:`${n} capek sekali. ${n} perlu istirahat.`,
+   end:n=>({title:'Pingsan karena kelelahan',txt:`${n} terlalu capek dan lapar, lalu pingsan. Ibu melarikan ${n} ke IGD.`,
+     why:['Energi habis karena kurang istirahat.','Perut kosong, jadi badan tidak punya tenaga.'],
+     tip:'Tidur siang sebentar dan makan teratur.'})},
+  {k:'layar',drain:s=>scr(s)>=3?6:0,warn:s=>scr(s)>=2,fatal:s=>scr(s)>=4,
+   w:n=>scr(S)>=3?`${n} sudah ${scr(S)} kali main HP atau nonton TV. Matanya merah dan kepalanya pusing. Satu kali lagi, ${n} bisa jatuh sakit.`:`${n} sudah ${scr(S)} kali main HP atau nonton TV. Matanya mulai perih. Jika 4 kali, ${n} bisa jatuh sakit.`,
+   end:n=>({title:'Sakit karena main HP seharian',txt:`Mata ${n} perih, kepalanya sakit sekali, lalu ${n} muntah dan lemas. Ibu melarikan ${n} ke IGD.`,
+     why:[`${n} melihat layar ${scr(S)} kali hari ini.`,'Mata dan otak lelah karena melihat layar terlalu lama.','Badan tidak bergerak, jadi lemas dan pusing.'],
+     tip:'Batasi layar paling lama 1 jam sehari. Ganti dengan main di luar, menggambar, atau membaca.'})},
+  {k:'kotor',drain:s=>s.bars.bersih<30?6:3,warn:s=>s.bars.bersih<30||!!s.f.nomandi,fatal:s=>(s.f.nomandi||0)>=2,
+   w:n=>S.f.nomandi?`${n} belum mandi. Jika ${n} tidak mandi lagi, kulitnya bisa infeksi.`:`Badan ${n} bau dan gatal. ${n} harus mandi, atau kulitnya bisa sakit.`,
+   end:n=>({title:'Infeksi kulit',txt:`Kulit ${n} merah, bentol-bentol, dan sangat gatal. ${n} demam. Ibu membawa ${n} ke dokter.`,
+     why:[`${n} tidak mandi pagi dan sore.`,`Kuman dan kotoran menempel di kulit ${n}.`,'Kulit yang kotor dan berkeringat mudah terkena infeksi.'],
+     tip:'Mandi dua kali sehari, pagi dan sore, pakai sabun.'})},
+  {k:'sehat',warn:s=>s.bars.sehat<30,fatal:s=>s.bars.sehat<=0,
+   w:n=>`Badan ${n} lemah sekali (sehat ${S.bars.sehat}). Jika bar Sehat habis, ${n} harus ke rumah sakit.`,
+   end:n=>({title:'Jatuh sakit parah, dilarikan ke IGD',txt:`Badan ${n} lemah sekali dan demam. Ibu melarikan ${n} ke IGD.`,
+     why:['Bar Sehat habis karena banyak hal buruk terjadi bersamaan.'],
+     tip:'Perhatikan peringatan. Makan, istirahat, mandi, dan obati luka.'})}
+];
+/* Bahaya yang aktif mengurangi bar Sehat di tiap scene */
+function crash(){const b=S.bars;b.sehat=Math.min(b.sehat,5);b.senang=Math.min(b.senang,10);b.energi=Math.min(b.energi,20)}
+function drain(){let d=0;for(const x of DANGER)if(x.drain&&x.warn(S))d+=x.drain(S);if(d)S.bars.sehat=clamp(S.bars.sehat-d);caps()}
+function danger(){
+  S.w=S.w||{};
+  const d=DANGER.find(x=>S.w[x.k]&&x.fatal(S));
+  if(!d)for(const x of DANGER)if(x.warn(S))S.w[x.k]=1;
+  return d;
+}
+function fatalEnd(k){
+  // Sehat habis: pakai cerita dari penyebab utama yang sedang aktif
+  if(k==='sehat'){const c=DANGER.filter(x=>x.k!=='sehat'&&x.drain&&x.warn(S)).sort((a,b)=>b.drain(S)-a.drain(S))[0];if(c){const e=c.end(nm());return{...e,why:[`Bar Sehat habis (0).`,...e.why],k:'igd',fatal:k}}}
+  const d=DANGER.find(x=>x.k===k);return{...d.end(nm()),k:'igd',fatal:k}}
+function alerts(){const n=nm();return DANGER.filter(x=>x.warn(S)).map(x=>x.w(n))}
+function ending(){
+  const b=S.bars,f=S.f,n=nm(),why=[];
+  const lapar=b.kenyang<30||!!f.malam, sakit=b.sehat<55||!!f.luka, gatal=b.bersih<30;
+  const layar=(f.layarM||0)>0, gula=(f.gula||0)>=1, siang=!!f.siang, segar=b.energi>55;
+  const sulit=layar||gula||siang||segar;
+  if(lapar)why.push(f.malam?`${n} tidak makan malam, jadi perutnya kosong sampai pagi.`:`Perutnya kosong (kenyang ${b.kenyang}). ${n} kurang makan hari ini.`);
+  if(f.luka)why.push('Lukanya tadi tidak diobati, jadi lututnya perih.');
+  else if(b.sehat<55)why.push(`Badannya kurang sehat (sehat ${b.sehat}).`);
+  if(gatal)why.push('Badannya lengket karena tidak mandi, jadi terasa gatal.');
+  if(layar)why.push('Cahaya layar sebelum tidur membuat otak tetap terjaga.');
+  if(siang)why.push('Tidur siang terlalu lama, jadi malam belum mengantuk.');
+  if(gula)why.push('Makanan manis membuat badannya tidak bisa tenang.');
+  const capek=b.energi<10;
+  if(capek)why.push(`Energinya habis (${b.energi}). ${n} terlalu capek, jadi rewel dan menangis sebelum tidur.`);
+  if(segar&&!siang)why.push(`Energinya masih banyak (${b.energi}). ${n} kurang bergerak hari ini.`);
+  let k,title,txt;
+  if(lapar){k='lapar';title='Kelaparan';txt=`Tengah malam ${n} terbangun karena perutnya lapar.`}
+  else if(sakit||gatal){k='sakit';title='Tidurnya tidak nyaman';txt=`${n} gelisah sepanjang malam.`}
+  else if(capek){k='rewel';title='Terlalu capek';txt=`${n} rewel dan menangis lama sebelum akhirnya tertidur.`}
+  else if(sulit){k='melek';title='Sulit tidur';txt=`${n} berbaring lama, tetapi matanya tetap terbuka.`}
+  else{k='nyenyak';title='Tidur nyenyak';txt=`${n} tidur nyenyak sampai pagi. Besok ${n} bangun segar jam 5.`}
+  if(k==='nyenyak')why.push('Makan cukup, banyak bergerak, badan bersih, dan tidak melihat layar sebelum tidur.');
+  return{k,title,txt,why};
+}
+
+function msg(){
+  const n=nm();
+  if(S.phase==='end')return `${S.end.title}. ${S.end.txt}`;
+  const sc=SC[S.i];
+  if(S.phase==='res')return sc.o[S.pick].s(n);
+  return sc.q(n);
+}
+let vlist=[],vname='',rate=1,reader='kakak';
+/* Pembaca: nada suara dan jenis suara yang diutamakan (p = perempuan, l = laki-laki) */
+const READERS=[{k:'anak',l:'Anak',pitch:1.45,g:'p'},{k:'kakak',l:'Kakak',pitch:1.2,g:'p'},{k:'ibu',l:'Ibu',pitch:1.02,g:'p'},{k:'ayah',l:'Ayah',pitch:.8,g:'l'}];
+const MALE=/ardi|andika|male|pria|laki/i, FEMALE=/gadis|damayanti|female|wanita|perempuan/i;
+function renderReaders(){
+  $('readers').innerHTML='<span>Pembaca:</span>'+READERS.map(r=>`<button type="button" role="radio" aria-checked="${r.k===reader}" data-r="${r.k}">${r.l}</button>`).join('');
+}
+function pickVoice(){
+  const sel=$('vsel').value;
+  if(sel)return vlist.find(x=>x.name===sel)||vlist[0];
+  const rd=READERS.find(r=>r.k===reader)||READERS[1],re=rd.g==='l'?MALE:FEMALE;
+  return vlist.find(v=>re.test(v.name))||vlist[0];
+}
+function vscore(v){return(/natural|neural|online|premium|enhanced/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(v.localService?0:1)}
+function loadVoices(){
+  try{vlist=speechSynthesis.getVoices().filter(v=>/^(id|in)([-_]|$)/i.test(v.lang)).sort((a,b)=>vscore(b)-vscore(a))}catch(_){vlist=[]}
+  const s=$('vsel');
+  s.innerHTML=vlist.length?'<option value="">Otomatis (sesuai pembaca)</option>'+vlist.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}</option>`).join(''):'<option value="">Tidak ada suara bahasa Indonesia</option>';
+  if(vname&&vlist.some(v=>v.name===vname))s.value=vname;
+  $('vnote').hidden=vlist.length>0;
+}
+function talk(){const a=S.phase==='ask'?alerts():[];return(a.length?'Awas! '+a.join(' ')+' ':'')+msg()}
+function say(t,done){
+  let fired=false,fb=null;const fin=()=>{if(fired)return;fired=true;clearTimeout(fb);done&&done()};
+  if(done)fb=setTimeout(fin,window.SK_WAIT!=null?0:(voice?Math.max(3500,t.length*110):1500+t.length*45));
+  if(!voice)return;
+  try{
+    speechSynthesis.cancel();
+    const parts=(t.match(/[^.!?]+[.!?]*/g)||[t]).map(s=>s.trim()).filter(Boolean);
+    const v=pickVoice(),base=(READERS.find(r=>r.k===reader)||READERS[1]).pitch;
+    // satu kalimat per ucapan: jeda alami di antara kalimat
+    parts.forEach((s,i)=>{
+      const u=new SpeechSynthesisUtterance(s);
+      if(v)u.voice=v;u.lang=v?v.lang:'id-ID';
+      u.rate=rate*(/[!?]$/.test(s)?1.05:1);u.pitch=Math.min(2,base+(/[!]$/.test(s)?.12:0));
+      if(i===parts.length-1){u.onend=fin;u.onerror=fin}
+      speechSynthesis.speak(u);
+    });
+  }catch(_){fin()}
+}
+
+function picHTML(el,r){
+  el.textContent='';
+  if(photos[r]){const im=new Image();im.src=photos[r];im.alt='Foto '+(RL[r]||'');el.append(im)}
+  else el.innerHTML=face(r);
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+$('bars').innerHTML=BARS.map(b=>`<div class="bar"><span>${b.l}</span><div class="trk"><div class="fill" id="b-${b.k}" style="background:${b.c}"></div></div><span id="v-${b.k}"></span></div>`).join('');
+
+function render(){
+  const end=S.phase==='end',m=now(),[a,c,orb,hill]=end&&S.end.fatal?['#8f1d22','#ff7a7a','#ffffff','#5a1316']:sky(m);
+  $('stage').style.background=`linear-gradient(${a},${c})`;
+  $('stage').style.setProperty('--hill',hill);
+  $('orb').style.background=orb;
+  $('orb').style.boxShadow=m>=19*60?`inset -18px -6px 0 0 ${a}`:`0 0 0 12px ${orb}55`;
+  $('clock').textContent=hm(m);
+  $('day').innerHTML=SC.map((s,k)=>`<span class="${end||k<S.i||(k===S.i&&S.phase==='res')?'done':k===S.i?'now':''}">${hm(s.t)}</span>`).join('')+`<span class="${end?'now':''}">${end&&S.end.fatal?'IGD':'Tidur'}</span>`;
+  const weak=S.phase==='ask'&&!end,r=end?S.end.k:weak&&S.bars.kenyang<LEMAS?'lapar':weak&&S.bars.energi<LEMAS?'ngantuk':S.r;
+  picHTML($('pic'),r);
+  $('tag').textContent=RL[r];
+  $('bubble').textContent=end?S.end.txt:msg();
+  for(const b of BARS){const v=S.bars[b.k],f=$('b-'+b.k);f.style.width=v+'%';f.classList.toggle('low',v<30);$('v-'+b.k).textContent=v}
+  $('play').hidden=end;$('end').hidden=!end;
+  if(!end){
+    const sc=SC[S.i];
+    $('q').textContent=S.phase==='res'?'Akibatnya':'Apa yang dipilih?';
+    const al=S.phase==='ask'?alerts():[];
+    $('alert').innerHTML=al.length?`<b>Awas, bahaya!</b><ul>${al.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+    $('opts').innerHTML=sc.o.map((o,j)=>{const bl=S.phase==='ask'&&blocked(o);
+      return `<button class="opt${S.pick===j?' pick':''}" data-j="${j}"${S.phase!=='ask'||bl?' disabled':''}><svg viewBox="0 0 48 48" aria-hidden="true">${IC[o.i]}</svg>${o.l}${bl?'<small>Terlalu lemas</small>':''}</button>`}).join('');
+    $('next').hidden=true;
+  }else{
+    const e=S.end,late=!e.fatal&&S.bed>=BATAS;
+    $('end').innerHTML=`<h2>${esc(e.title)}</h2>
+<div><h3>Kenapa?</h3><ul class="why">${e.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>
+${e.fatal?`<div class="emerg"><b>Kondisi darurat. Jangan sampai terjadi!</b>${esc(e.tip)}</div>`:late?`<div class="warn"><b>Tidur terlalu malam: jam ${hm(S.bed)}</b>Anak perlu tidur 9 sampai 12 jam setiap malam. Jika tidur jam ${hm(S.bed)}, ${esc(nm())} hanya tidur ${Math.round((29*60-S.bed)/60)} jam sebelum jam 5 pagi. Besok ${esc(nm())} sulit bangun dan mengantuk di sekolah.</div>`:`<div class="ok">Tidur jam ${hm(S.bed)}. Waktunya pas: ${esc(nm())} bisa tidur sekitar ${Math.round((29*60-S.bed)/60)} jam.</div>`}
+<div><h3>Pilihan hari ini</h3><div class="recap">${S.hist.map(h=>`<div><time>${hm(h.t)}</time><span class="dot ${h.g>0?'g':h.g<0?'b':''}"></span><span>${esc(h.l)}</span></div>`).join('')}</div></div>`;
+    $('next').hidden=false;
+  }
+}
+
+function renderSlots(){
+  $('slots').innerHTML=R.map(r=>`<div class="slot"><div class="pv" id="pv-${r.k}"></div><b>${r.l}</b><div class="acts"><label class="pickb">${photos[r.k]?'Ganti':'Pilih foto'}<input type="file" accept="image/*" id="f-${r.k}" data-k="${r.k}" aria-label="Foto ${r.l}"></label>${photos[r.k]?`<button class="del" data-del="${r.k}">Hapus</button>`:''}</div></div>`).join('');
+  for(const r of R)picHTML($('pv-'+r.k),r.k);
+}
+
+const dbp=new Promise((res,rej)=>{try{const q=indexedDB.open('sikecil',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(err){rej(err)}});
+dbp.catch(()=>{});
+async function put(k,v){const d=await dbp;return new Promise((ok,bad)=>{const t=d.transaction('kv','readwrite'),s=t.objectStore('kv');v==null?s.delete(k):s.put(v,k);t.oncomplete=ok;t.onerror=()=>bad(t.error)})}
+async function all(){const d=await dbp;return new Promise((ok,bad)=>{const out={},c=d.transaction('kv').objectStore('kv').openCursor();c.onsuccess=()=>{const x=c.result;if(x){out[x.key]=x.value;x.continue()}else ok(out)};c.onerror=()=>bad(c.error)})}
+function save(k,v){if(!canStore)return;put(k,v).catch(noStore)}
+function noStore(){canStore=false;$('store').innerHTML='<strong>Perhatian:</strong> browser ini tidak bisa menyimpan foto. Foto hilang saat halaman ditutup.'}
+
+function resize(file){
+  return new Promise((ok,bad)=>{
+    const u=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{const s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=480;
+      c.getContext('2d').drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,480,480);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};
+    im.onerror=()=>{URL.revokeObjectURL(u);bad(new Error('img'))};
+    im.src=u;
+  });
+}
+
+$('opts').addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(b)choose(+b.dataset.j)});
+$('next').addEventListener('click',next);
+$('vsel').addEventListener('change',e=>{vname=e.target.value;save('vname',vname)});
+$('rate').addEventListener('input',e=>{rate=+e.target.value;save('rate',rate)});
+const sample=()=>{const v=voice;voice=true;say(`Halo, aku ${nm()}! Ayo kita main bersama.`);voice=v};
+$('vtest').addEventListener('click',sample);
+$('readers').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;reader=b.dataset.r;renderReaders();save('reader',reader);sample()});
+renderReaders();
+try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(_){}
+$('voice').addEventListener('change',e=>{voice=e.target.checked;if(!voice)try{speechSynthesis.cancel()}catch(_){};save('voice',voice)});
+$('nama').addEventListener('input',e=>{name=e.target.value;if(S.phase==='end')S.end=S.end.fatal?fatalEnd(S.end.fatal):ending();render();save('name',name)});
+$('slots').addEventListener('change',async ev=>{
+  const f=ev.target.files?.[0],k=ev.target.dataset.k;if(!f||!k)return;
+  try{photos[k]=await resize(f);save('photo:'+k,photos[k]);renderSlots();render()}catch(_){}
+});
+$('slots').addEventListener('click',ev=>{const k=ev.target.dataset?.del;if(!k)return;delete photos[k];save('photo:'+k,null);renderSlots();render()});
+
+function start(d){
+  const ok=d&&d.bars&&SC[d.i]&&Array.isArray(d.hist)&&(d.phase!=='end'||d.end)&&!(d.end&&d.end.faint);
+  S=ok?d:fresh();
+  window.claude?.hot?.snapshot?.(()=>S);
+  render();renderSlots();
+  if(S.phase==='res')schedule();
+  all().then(o=>{
+    for(const k in o)if(k.startsWith('photo:'))photos[k.slice(6)]=o[k];
+    if(typeof o.name==='string'){name=o.name;$('nama').value=name;if(S.phase==='end')S.end=S.end.fatal?fatalEnd(S.end.fatal):ending()}
+    if(typeof o.vname==='string'){vname=o.vname;loadVoices()}
+    if(typeof o.rate==='number'){rate=o.rate;$('rate').value=rate}
+    if(READERS.some(r=>r.k===o.reader)){reader=o.reader;renderReaders()}
+    if(typeof o.voice==='boolean'){voice=o.voice;$('voice').checked=voice}
+    render();renderSlots();
+  }).catch(noStore);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
